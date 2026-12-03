@@ -3,7 +3,7 @@ Contributors:      10up, psorensen, adamsilverstein, tlovett, davidrgreen, dkott
 Tags:              publishing, publishers, secure content, https, ssl
 Requires at least: 6.9
 Tested up to:      7.1
-Requires PHP:      7.4
+Requires PHP:      8.2
 Stable tag:        1.2.2
 License:           GPLv2 or later
 License URI:       http://www.gnu.org/licenses/gpl-2.0.html
@@ -23,7 +23,7 @@ Compatible with the "classic" editor as well as the block editor (aka Gutenberg)
 
 == Technical Notes ==
 
-* Requires PHP 7.4+.
+* Requires PHP 8.2+.
 * Requires a secure / SSL (HTTPS) website, front and back end.
 
 == Usage ==

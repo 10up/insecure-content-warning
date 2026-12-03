@@ -149,10 +149,6 @@ class FixEndpointTest extends WP_UnitTestCase {
 	 */
 	private function request( string $route, array $params ): WP_REST_Response {
 		$instance = new ReflectionProperty( FixInsecureContent::class, 'instance' );
-		if ( PHP_VERSION_ID < 80100 ) {
-			// Needed before PHP 8.1 only; deprecated as a no-op since PHP 8.5.
-			$instance->setAccessible( true );
-		}
 		$instance->setValue( null, null );
 
 		$request = new WP_REST_Request( 'POST', '/icw/v1/' . $route );

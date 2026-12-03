@@ -4,6 +4,7 @@
  * Plugin URI:        https://wordpress.org/plugins/insecure-content-warning/
  * Description:       Prevent editors from adding insecure content in the editor.
  * Version:           1.2.2
+ * Requires PHP:      8.2
  * Author:            10up
  * Author URI:        https://10up.com/
  * License:           GPL v2 or later
@@ -30,7 +31,7 @@ define( 'INSECURE_CONTENT_VERSION', '1.2.2' );
  * @return string Minimum version required.
  */
 function minimum_php_requirement() {
-	return '7.4';
+	return '8.2';
 }
 
 /**
