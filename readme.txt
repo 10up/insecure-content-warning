@@ -1,7 +1,7 @@
 === Insecure Content Warning ===
 Contributors:      10up, psorensen, adamsilverstein, tlovett, davidrgreen, dkotter, jeffpaul
 Tags:              publishing, publishers, secure content, https, ssl
-Requires at least: 6.9
+Requires at least: 7.0
 Tested up to:      7.2
 Requires PHP:      8.2
 Stable tag:        1.2.2
