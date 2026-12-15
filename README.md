@@ -17,7 +17,7 @@ Compatible with both the block and classic editors.
 ## Requirements
 
 * PHP 8.2+.
-* WordPress 6.9+.
+* WordPress 7.0+.
 * A secure / SSL (HTTPS) website, front and back end.
 
 ## Installation

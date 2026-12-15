@@ -22,10 +22,8 @@ function setup() {
  * Load our script translations
  */
 function load_translations() {
-	if ( function_exists( 'wp_set_script_translations' ) ) {
-		wp_set_script_translations( 'insecure-content-gutenberg', 'insecure-content-warning' );
-		wp_set_script_translations( 'insecure-content-admin', 'insecure-content-warning' );
-	}
+	wp_set_script_translations( 'insecure-content-gutenberg', 'insecure-content-warning' );
+	wp_set_script_translations( 'insecure-content-admin', 'insecure-content-warning' );
 }
 
 /**
