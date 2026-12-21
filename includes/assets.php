@@ -134,7 +134,7 @@ function compile_script_notice() {
 	?>
 	<div class="notice notice-warning is-dismissible">
 		<?php // translators: open and close <code></code> tags. ?>
-		<p><?php printf( esc_html__( 'JavaScript and CSS required for Insecure Content Warning are missing. Looks like you are using the development version of the plugin. Please perform the build running %1$snpm install && npm run dev%2$s and reload the page.', 'insecure-content-warning' ), '<code>', '</code>' ); ?></p>
+		<p><?php printf( esc_html__( 'JavaScript and CSS required for Insecure Content Warning are missing. Looks like you are using the development version of the plugin. Please perform the build running %1$snpm install && npm run build%2$s and reload the page.', 'insecure-content-warning' ), '<code>', '</code>' ); ?></p>
 	</div>
 	<?php
 }
