@@ -7,6 +7,10 @@
 
 namespace ICW\Assets;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Setup actions and filters
  *

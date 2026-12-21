@@ -11,6 +11,10 @@ use ICW\FIX\FixInsecureContent;
 use WP_REST_Request;
 use WP_REST_Response;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Setup actions and filters
  *

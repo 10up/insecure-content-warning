@@ -18,6 +18,10 @@
 
 namespace ICW;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 define( 'INSECURE_CONTENT_URL', plugin_dir_url( __FILE__ ) );
 define( 'INSECURE_CONTENT_TEMPLATE_URL', get_template_directory_uri() );
 define( 'INSECURE_CONTENT_PATH', __DIR__ . DIRECTORY_SEPARATOR );

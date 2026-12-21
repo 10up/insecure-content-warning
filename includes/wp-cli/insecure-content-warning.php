@@ -12,6 +12,10 @@ use WP_CLI;
 use WP_CLI\Utils;
 use WP_CLI_Command;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 // phpcs:disable WordPressVIPMinimum.Classes.RestrictedExtendClasses.wp_cli -- Not a VIP-only plugin; WPCOM_VIP_CLI_Command is not available elsewhere.
 /**
  * Custom command to fix insecure content in post.
