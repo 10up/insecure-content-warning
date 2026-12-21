@@ -10,13 +10,12 @@ import defaultConfig from '@wordpress/scripts/config/eslint.config.cjs';
 export default [
 	{
 		ignores: [
+			'artifacts/**',
 			'build/**',
+			'dist/**',
 			'node_modules/**',
+			'release/**',
 			'vendor/**',
-			'src/js/vendor/**',
-			'src/js/admin/vendor/**',
-			'src/js/frontend/vendor/**',
-			'src/js/shared/vendor/**',
 		],
 	},
 	...defaultConfig,
