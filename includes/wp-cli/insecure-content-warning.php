@@ -154,8 +154,10 @@ class InsecureContentWarning_CLI_Command extends \WP_CLI_Command {
 	 *     | 0/0 URL(s) fixed in post 1          |
 	 *     +-------------------------------------+
 	 *
-	 * @param array $args arguments.
-	 * @param array $assoc_args associate arguments.
+	 * @param string[]             $args       arguments.
+	 * @param array<string, mixed> $assoc_args associate arguments.
+	 *
+	 * @return void
 	 */
 	public function fix( $args, $assoc_args ) {
 		$include        = Utils\get_flag_value( $assoc_args, 'include', false );

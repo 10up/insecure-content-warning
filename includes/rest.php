@@ -13,6 +13,8 @@ use WP_REST_Response;
 
 /**
  * Setup actions and filters
+ *
+ * @return void
  */
 function setup() {
 	add_action( 'rest_api_init', __NAMESPACE__ . '\\rest_routes' );
@@ -20,6 +22,8 @@ function setup() {
 
 /**
  * Asset checker endpoint functionality
+ *
+ * @return void
  */
 function rest_routes() {
 	register_rest_route(
@@ -216,18 +220,18 @@ function check_endpoint( $request ) {
  *
  * @param WP_REST_Request $request Request object.
  *
- * @return array
+ * @return array<string, mixed>
  */
 function prepare_fix_params( WP_REST_Request $request ): array {
 	$params = $request->get_params();
 
 	return array(
-		'include'     => false === $params['postIds'] ? rest_sanitize_boolean( $params['postIds'] ) : sanitize_text_field( $params['postIds'] ),
+		'include'     => false === $params['postIds'] ? false : sanitize_text_field( $params['postIds'] ),
 		'all'         => 'all' === sanitize_text_field( $params['postSelection'] ),
 		'post_type'   => 'all' !== sanitize_text_field( $params['postSelection'] ) ? sanitize_text_field( $params['postType'] ) : 'all',
 		'batch_size'  => absint( $params['batchSize'] ),
 		'post_offset' => isset( $params['offset'] ) ? absint( $params['offset'] ) : 0,
-		'dry_run'     => ! empty( $params['dryRun'] ) && rest_sanitize_boolean( $params['dryRun'] ),
+		'dry_run'     => ! empty( $params['dryRun'] ),
 	);
 }
 

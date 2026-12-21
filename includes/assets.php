@@ -9,6 +9,8 @@ namespace ICW\Assets;
 
 /**
  * Setup actions and filters
+ *
+ * @return void
  */
 function setup() {
 	add_action( 'init', __NAMESPACE__ . '\\load_translations' );
@@ -20,6 +22,8 @@ function setup() {
 
 /**
  * Load our script translations
+ *
+ * @return void
  */
 function load_translations() {
 	wp_set_script_translations( 'insecure-content-gutenberg', 'insecure-content-warning' );
@@ -28,6 +32,8 @@ function load_translations() {
 
 /**
  * Enqueue editor-only JavaScript/CSS
+ *
+ * @return void
  */
 function block_editor_scripts() {
 	if ( file_exists( INSECURE_CONTENT_PATH . 'build/gutenberg.asset.php' ) ) {
@@ -42,7 +48,7 @@ function block_editor_scripts() {
 		wp_enqueue_style(
 			'insecure-content-gutenberg',
 			INSECURE_CONTENT_URL . 'build/gutenberg.css',
-			false,
+			array(),
 			$asset['version'],
 			'all'
 		);
@@ -53,6 +59,8 @@ function block_editor_scripts() {
  * Enqueue and localize script
  *
  * @param string $hook Page hook name.
+ *
+ * @return void
  */
 function enqueue_scripts( $hook = '' ) {
 	if ( 'post-new.php' !== $hook && 'post.php' !== $hook ) {
@@ -80,7 +88,7 @@ function enqueue_scripts( $hook = '' ) {
 		wp_enqueue_style(
 			'insecure-content-admin',
 			INSECURE_CONTENT_URL . 'build/classic-editor.css',
-			false,
+			array(),
 			$asset['version'],
 		);
 	}
@@ -88,6 +96,8 @@ function enqueue_scripts( $hook = '' ) {
 
 /**
  * Enqueue admin-only JavaScript/CSS
+ *
+ * @return void
  */
 function admin_scripts() {
 	if ( file_exists( INSECURE_CONTENT_PATH . 'build/admin.asset.php' ) ) {
@@ -103,7 +113,7 @@ function admin_scripts() {
 		wp_enqueue_style(
 			'insecure-content-admin',
 			INSECURE_CONTENT_URL . 'build/classic-editor.css',
-			false,
+			array(),
 			$asset['version'],
 		);
 	}

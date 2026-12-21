@@ -33,14 +33,14 @@ class FixInsecureContent {
 	/**
 	 * Data of posts where 1 or more URLs were found to be insecure and command fixed summary.
 	 *
-	 * @var array
+	 * @var array<int, array<string, string>>
 	 */
 	private array $fixed_post_count = array();
 
 	/**
 	 * Array of warning messages.
 	 *
-	 * @var array
+	 * @var array<int, array<string, string>>
 	 */
 	private array $warning_count = array();
 
@@ -67,7 +67,7 @@ class FixInsecureContent {
 	/**
 	 * Gets the "post_type" args for the WP_Query calls for the functionality to fix insecure content from within the admin UI.
 	 *
-	 * @return array
+	 * @return array<string, bool>
 	 */
 	public function get_wp_query_post_type_args(): array {
 		return array(
@@ -108,9 +108,9 @@ class FixInsecureContent {
 	 * @param int         $posts_per_page The batch size.
 	 * @param int         $post_offset    The post offset.
 	 * @param bool        $dry_run        Flag for dry or normal run.
-	 * @param array       $args           WP CLI arguments.
+	 * @param string[]    $args           WP CLI arguments.
 	 *
-	 * @return array|void
+	 * @return string|void The REST summary; WP-CLI prints it instead.
 	 */
 	public function fix( $post_ids, $all, $post_type, $posts_per_page, $post_offset, $dry_run, $args = array() ) {
 		$this->dry_run = $dry_run;
@@ -202,16 +202,16 @@ class FixInsecureContent {
 	/**
 	 * Fix insecure content for given Post ID.
 	 *
-	 * @param int $post_id Post ID.
+	 * @param int|string $post_id Post ID (a string from WP-CLI or the comma-separated list).
 	 *
-	 * @return array|string
+	 * @return void
 	 */
 	protected function fix_insecure_content( $post_id ) {
 		if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 			if ( ! current_user_can( 'edit_post', $post_id ) ) {
 				// Return early, show error user can't edit the post.
 				$this->warning_count[] = array( __( 'Warning', 'insecure-content-warning' ) => __( 'The current user doesn\'t have permission to edit posts.', 'insecure-content-warning' ) );
-				return '';
+				return;
 			}
 		}
 
@@ -226,7 +226,7 @@ class FixInsecureContent {
 			} else {
 				$this->warning_count[] = array( __( 'Warning', 'insecure-content-warning' ) => $message );
 			}
-			return '';
+			return;
 		}
 
 		// Loop through post content and get HTTPS URLs wherever possible.
@@ -252,7 +252,7 @@ class FixInsecureContent {
 				$this->fixed_post_count[] = array( __( 'URL(s) fixed summary', 'insecure-content-warning' ) => sprintf( __( '0/0 URL(s) fixed in post %d', 'insecure-content-warning' ), $post_id ) );
 			}
 
-			return '';
+			return;
 		}
 
 		foreach ( $urls as $url ) {
@@ -316,7 +316,7 @@ class FixInsecureContent {
 	 *
 	 * @param string $post_content Post Content.
 	 *
-	 * @return array
+	 * @return string[]
 	 */
 	protected function parse_content_for_insecure_urls( $post_content ) {
 		// Check all src and create an array of URLs to check https URL availability.

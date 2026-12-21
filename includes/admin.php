@@ -13,6 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Setup actions and filters
+ *
+ * @return void
  */
 function setup() {
 	add_action( 'admin_menu', __NAMESPACE__ . '\\admin_menu' );
