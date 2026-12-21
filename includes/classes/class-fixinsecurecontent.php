@@ -79,21 +79,19 @@ class FixInsecureContent {
 	/**
 	 * Counts posts to be checked for insecure content.
 	 *
-	 * @param string $post_type      The post type.
-	 * @param int    $posts_per_page The batch size.
-	 * @param int    $post_offset    The post offset.
+	 * @param string $post_type The post type, or 'all'.
 	 *
 	 * @return int
 	 */
-	public function count_post_to_check( string $post_type, int $posts_per_page, int $post_offset ): int {
+	public function count_post_to_check( string $post_type ): int {
 		// Exclude post from post types not shown in REST when counting insecure content to fix from the admin UI.
 		$post_types = get_post_types( $this->get_wp_query_post_type_args() );
 
+		// One ID is enough: found_posts counts every match.
 		$args = array(
-			'posts_per_page' => $posts_per_page,
+			'posts_per_page' => 1,
 			'post_type'      => 'all' === $post_type ? $post_types : $post_type,
-			'offset'         => $post_offset,
-			'nopaging'       => true,
+			'fields'         => 'ids',
 		);
 
 		$query = new WP_Query( $args );

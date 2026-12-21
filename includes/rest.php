@@ -260,7 +260,7 @@ function count_for_fix_endpoint( WP_REST_Request $request ): WP_REST_Response {
 		return rest_ensure_response( count( explode( ',', trim( $params['include'] ) ) ) );
 	}
 
-	$posts_to_be_fixed_count = FixInsecureContent::get_instance()->count_post_to_check( $params['post_type'], $params['batch_size'], $params['post_offset'] );
+	$posts_to_be_fixed_count = FixInsecureContent::get_instance()->count_post_to_check( $params['post_type'] );
 
 	return rest_ensure_response( $posts_to_be_fixed_count ?? array() );
 }
