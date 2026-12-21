@@ -30,9 +30,8 @@ function load_translations() {
  * Enqueue editor-only JavaScript/CSS
  */
 function block_editor_scripts() {
-	$asset_file = INSECURE_CONTENT_PATH . 'build/gutenberg.asset.php';
-	if ( file_exists( $asset_file ) ) {
-		$asset = require_once $asset_file;
+	if ( file_exists( INSECURE_CONTENT_PATH . 'build/gutenberg.asset.php' ) ) {
+		$asset = require INSECURE_CONTENT_PATH . 'build/gutenberg.asset.php';
 		wp_enqueue_script(
 			'insecure-content-gutenberg',
 			INSECURE_CONTENT_URL . 'build/gutenberg.js',
@@ -60,9 +59,8 @@ function enqueue_scripts( $hook = '' ) {
 		return;
 	}
 
-	$asset_file = INSECURE_CONTENT_PATH . 'build/classic-editor.asset.php';
-	if ( file_exists( $asset_file ) ) {
-		$asset = require_once $asset_file;
+	if ( file_exists( INSECURE_CONTENT_PATH . 'build/classic-editor.asset.php' ) ) {
+		$asset = require INSECURE_CONTENT_PATH . 'build/classic-editor.asset.php';
 		wp_enqueue_script(
 			'insecure-content-admin',
 			INSECURE_CONTENT_URL . 'build/classic-editor.js',
@@ -92,9 +90,8 @@ function enqueue_scripts( $hook = '' ) {
  * Enqueue admin-only JavaScript/CSS
  */
 function admin_scripts() {
-	$asset_file = INSECURE_CONTENT_PATH . 'build/admin.asset.php';
-	if ( file_exists( $asset_file ) ) {
-		$asset = require_once $asset_file;
+	if ( file_exists( INSECURE_CONTENT_PATH . 'build/admin.asset.php' ) ) {
+		$asset = require INSECURE_CONTENT_PATH . 'build/admin.asset.php';
 		wp_enqueue_script(
 			'insecure-content-admin',
 			INSECURE_CONTENT_URL . 'build/admin.js',

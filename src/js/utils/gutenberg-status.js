@@ -6,8 +6,8 @@ import { registerPlugin } from '@wordpress/plugins';
 import { PluginPostStatusInfo } from '@wordpress/editor';
 
 export const registerInsecureContentPlugin = ( insecureElementURLs ) => {
-	const renderInsecureContentWarnings = () => {
-		const [ isChecked, setChecked ] = useState( false ); // eslint-disable-line react-hooks/rules-of-hooks
+	const InsecureContentWarnings = () => {
+		const [ isChecked, setChecked ] = useState( false );
 
 		return (
 			<PluginPostStatusInfo className="insecure-warnings-panel">
@@ -86,6 +86,6 @@ export const registerInsecureContentPlugin = ( insecureElementURLs ) => {
 	};
 
 	registerPlugin( 'insecure-warnings', {
-		render: renderInsecureContentWarnings,
+		render: InsecureContentWarnings,
 	} );
 };

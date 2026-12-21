@@ -104,7 +104,7 @@ class FixInsecureContent {
 	/**
 	 * Runs the fixing procedure for insecure content.
 	 *
-	 * @param bool|string $include        Comma separated IDs of post if fixing post content for multiple posts.
+	 * @param bool|string $post_ids       Comma separated IDs of post if fixing post content for multiple posts.
 	 * @param bool        $all            Flag for running the fix on all posts.
 	 * @param string      $post_type      The post type.
 	 * @param int         $posts_per_page The batch size.
@@ -114,7 +114,7 @@ class FixInsecureContent {
 	 *
 	 * @return array|void
 	 */
-	public function fix( $include, $all, $post_type, $posts_per_page, $post_offset, $dry_run, $args = array() ) {
+	public function fix( $post_ids, $all, $post_type, $posts_per_page, $post_offset, $dry_run, $args = array() ) {
 		$this->dry_run = $dry_run;
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
@@ -123,8 +123,8 @@ class FixInsecureContent {
 
 		if ( false === $all && ! empty( $args[0] ) ) {
 			$this->fix_insecure_content( $args[0] );
-		} elseif ( false === $all && empty( $args ) && false !== $include ) {
-			$post_ids_list = explode( ',', $include );
+		} elseif ( false === $all && empty( $args ) && false !== $post_ids ) {
+			$post_ids_list = explode( ',', $post_ids );
 			foreach ( $post_ids_list as $icw_post_id ) {
 				$this->fix_insecure_content( trim( $icw_post_id ) );
 			}

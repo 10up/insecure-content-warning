@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-$fix_insecure_content_class = FixInsecureContent::get_instance();
-$post_types                 = get_post_types( $fix_insecure_content_class->get_wp_query_post_type_args(), 'objects' );
+$insecure_content_fixer      = FixInsecureContent::get_instance();
+$insecure_content_post_types = get_post_types( $insecure_content_fixer->get_wp_query_post_type_args(), 'objects' );
 ?>
 
 <div class="wrap">
@@ -44,11 +44,11 @@ $post_types                 = get_post_types( $fix_insecure_content_class->get_w
 				<th scope="row"><label for="icw-post-type"><?php esc_html_e( 'Post type', 'insecure-content-warning' ); ?></label></th>
 				<td>
 					<select name="post_type" id="icw-post-type">
-						<?php foreach ( $post_types as $pt ) : ?>
-							<?php if ( array_values( $post_types )[0] === $pt ) : ?>
-								<option selected="selected" value="<?php echo esc_attr( $pt->name ); ?>"><?php echo esc_html( $pt->label ); ?></option>
+						<?php foreach ( $insecure_content_post_types as $insecure_content_post_type ) : ?>
+							<?php if ( array_values( $insecure_content_post_types )[0] === $insecure_content_post_type ) : ?>
+								<option selected="selected" value="<?php echo esc_attr( $insecure_content_post_type->name ); ?>"><?php echo esc_html( $insecure_content_post_type->label ); ?></option>
 							<?php else : ?>
-								<option value="<?php echo esc_attr( $pt->name ); ?>"><?php echo esc_html( $pt->label ); ?></option>
+								<option value="<?php echo esc_attr( $insecure_content_post_type->name ); ?>"><?php echo esc_html( $insecure_content_post_type->label ); ?></option>
 							<?php endif; ?>
 						<?php endforeach; ?>
 					</select>
