@@ -55,7 +55,7 @@ function rest_routes() {
 				'batchSize'     => array(
 					'type'              => 'int',
 					'default'           => 10,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_int( $param );
 					},
 					'sanitize_callback' => function ( $value ) {
@@ -65,7 +65,7 @@ function rest_routes() {
 				'postSelection' => array(
 					'type'              => 'string',
 					'default'           => 'all',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						$allowed_post_selection_options = array(
 							'all',
 							'posts',
@@ -81,7 +81,7 @@ function rest_routes() {
 				'postType'      => array(
 					'type'              => 'string',
 					'default'           => '',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						if ( '' === $param ) {
 							return true;
 						}
@@ -121,7 +121,7 @@ function rest_routes() {
 				'batchSize'     => array(
 					'type'              => 'int',
 					'default'           => 10,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_int( $param );
 					},
 					'sanitize_callback' => function ( $value ) {
@@ -131,7 +131,7 @@ function rest_routes() {
 				'postSelection' => array(
 					'type'              => 'string',
 					'default'           => 'all',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						$allowed_post_selection_options = array(
 							'all',
 							'posts',
@@ -147,7 +147,7 @@ function rest_routes() {
 				'postType'      => array(
 					'type'              => 'string',
 					'default'           => '',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						if ( '' === $param ) {
 							return true;
 						}
@@ -163,7 +163,7 @@ function rest_routes() {
 				'dryRun'        => array(
 					'type'              => 'bool',
 					'default'           => true,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_bool( $param );
 					},
 					'sanitize_callback' => function ( $value ) {
@@ -177,7 +177,7 @@ function rest_routes() {
 				'offset'        => array(
 					'type'              => 'int',
 					'default'           => 0,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_int( $param );
 					},
 					'sanitize_callback' => function ( $value ) {

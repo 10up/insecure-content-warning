@@ -261,7 +261,7 @@ class FixInsecureContent {
 			if ( $this->does_secure_content_exist( $url ) ) {
 				$ssl_url      = preg_replace( '/^http:/i', 'https:', $url );
 				$post_content = str_replace( $url, $ssl_url, $post_content );
-				$count ++;
+				++$count;
 			}
 		}
 

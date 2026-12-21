@@ -48,7 +48,9 @@ test.describe( 'Bulk fixer', () => {
 				path: `/wp/v2/posts/${ post.id }`,
 				params: { context: 'edit' },
 			} );
-			expect( saved.content.raw ).toContain( 'src="https://example.com/' );
+			expect( saved.content.raw ).toContain(
+				'src="https://example.com/'
+			);
 			expect( saved.content.raw ).not.toContain( 'src="http://' );
 		}
 	} );
