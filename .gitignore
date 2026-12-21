@@ -1,26 +1,23 @@
-node_modules
-npm-debug.log
-dist/
-build/
-vendor
+# Dependencies
+/node_modules/
+/vendor/
 
-# Mac OSX
-.DS_Store
-._*
-.Spotlight-V100
-.Trashes
+# Build output
+/build/
 
-# Windows
-Thumbs.db
-Desktop.ini
+# Release packages
+/release/
+/insecure-content-warning.zip
 
+# Test output
+/artifacts/
+/tests/_output/*
+!/tests/_output/.gitkeep
+.phpunit.result.cache
+
+# Local overrides
 .wp-env.override.json
-
-/tests/.phpunit.result.cache
-
-# Tests
-/artifacts
-/release
 .wp-env.test.override.json
 
-vendor
+# OS files
+.DS_Store
