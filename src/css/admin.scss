@@ -10,33 +10,32 @@
 .insecure-warnings-panel {
 	flex-wrap: wrap;
 
-	& p {
-		font-weight: bolder;
+	p {
+		font-weight: 700;
 		margin: 10px 0 0;
 	}
 }
 
 .icw-list-item {
 	hyphens: auto;
-	word-break: break-word;
-	word-wrap: break-word;
+	overflow-wrap: anywhere;
 
-	& .js-icw-check {
+	.js-icw-check {
 		display: block;
 		margin: 5px 0;
 	}
 
-	& .js-icw-error,
-	& .js-icw-fixed {
+	.js-icw-error,
+	.js-icw-fixed {
 		display: none;
-		font-weight: bolder;
+		font-weight: 700;
 	}
 
-	& .js-icw-error {
+	.js-icw-error {
 		color: var(--c-red);
 	}
 
-	& .js-icw-fixed {
+	.js-icw-fixed {
 		color: var(--c-green);
 	}
 }
@@ -73,11 +72,11 @@
 	padding: 10px;
 	white-space: pre-wrap;
 
-	& .warning {
+	.warning {
 		color: var(--c-cyan-light);
 	}
 
-	& .info {
+	.info {
 		color: var(--c-cyan-dark);
 	}
 }

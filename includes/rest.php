@@ -11,8 +11,14 @@ use ICW\FIX\FixInsecureContent;
 use WP_REST_Request;
 use WP_REST_Response;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Setup actions and filters
+ *
+ * @return void
  */
 function setup() {
 	add_action( 'rest_api_init', __NAMESPACE__ . '\\rest_routes' );
@@ -20,6 +26,8 @@ function setup() {
 
 /**
  * Asset checker endpoint functionality
+ *
+ * @return void
  */
 function rest_routes() {
 	register_rest_route(
@@ -55,7 +63,7 @@ function rest_routes() {
 				'batchSize'     => array(
 					'type'              => 'int',
 					'default'           => 10,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_int( $param );
 					},
 					'sanitize_callback' => function ( $value ) {
@@ -65,7 +73,7 @@ function rest_routes() {
 				'postSelection' => array(
 					'type'              => 'string',
 					'default'           => 'all',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						$allowed_post_selection_options = array(
 							'all',
 							'posts',
@@ -81,7 +89,7 @@ function rest_routes() {
 				'postType'      => array(
 					'type'              => 'string',
 					'default'           => '',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						if ( '' === $param ) {
 							return true;
 						}
@@ -121,7 +129,7 @@ function rest_routes() {
 				'batchSize'     => array(
 					'type'              => 'int',
 					'default'           => 10,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_int( $param );
 					},
 					'sanitize_callback' => function ( $value ) {
@@ -131,7 +139,7 @@ function rest_routes() {
 				'postSelection' => array(
 					'type'              => 'string',
 					'default'           => 'all',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						$allowed_post_selection_options = array(
 							'all',
 							'posts',
@@ -147,7 +155,7 @@ function rest_routes() {
 				'postType'      => array(
 					'type'              => 'string',
 					'default'           => '',
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						if ( '' === $param ) {
 							return true;
 						}
@@ -163,7 +171,7 @@ function rest_routes() {
 				'dryRun'        => array(
 					'type'              => 'bool',
 					'default'           => true,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_bool( $param );
 					},
 					'sanitize_callback' => function ( $value ) {
@@ -177,7 +185,7 @@ function rest_routes() {
 				'offset'        => array(
 					'type'              => 'int',
 					'default'           => 0,
-					'validate_callback' => function( $param ) {
+					'validate_callback' => function ( $param ) {
 						return is_int( $param );
 					},
 					'sanitize_callback' => function ( $value ) {
@@ -216,18 +224,18 @@ function check_endpoint( $request ) {
  *
  * @param WP_REST_Request $request Request object.
  *
- * @return array
+ * @return array<string, mixed>
  */
 function prepare_fix_params( WP_REST_Request $request ): array {
 	$params = $request->get_params();
 
 	return array(
-		'include'     => false === $params['postIds'] ? rest_sanitize_boolean( $params['postIds'] ) : sanitize_text_field( $params['postIds'] ),
+		'include'     => false === $params['postIds'] ? false : sanitize_text_field( $params['postIds'] ),
 		'all'         => 'all' === sanitize_text_field( $params['postSelection'] ),
 		'post_type'   => 'all' !== sanitize_text_field( $params['postSelection'] ) ? sanitize_text_field( $params['postType'] ) : 'all',
 		'batch_size'  => absint( $params['batchSize'] ),
 		'post_offset' => isset( $params['offset'] ) ? absint( $params['offset'] ) : 0,
-		'dry_run'     => ! empty( $params['dryRun'] ) && rest_sanitize_boolean( $params['dryRun'] ),
+		'dry_run'     => ! empty( $params['dryRun'] ),
 	);
 }
 
@@ -260,7 +268,7 @@ function count_for_fix_endpoint( WP_REST_Request $request ): WP_REST_Response {
 		return rest_ensure_response( count( explode( ',', trim( $params['include'] ) ) ) );
 	}
 
-	$posts_to_be_fixed_count = FixInsecureContent::get_instance()->count_post_to_check( $params['post_type'], $params['batch_size'], $params['post_offset'] );
+	$posts_to_be_fixed_count = FixInsecureContent::get_instance()->count_post_to_check( $params['post_type'] );
 
 	return rest_ensure_response( $posts_to_be_fixed_count ?? array() );
 }

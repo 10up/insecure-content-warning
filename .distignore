@@ -3,26 +3,29 @@
 /.github
 /.wordpress-org
 /artifacts
-/config
 /node_modules
 /release
 /tests
-/src
-/vendor
 
 # Files
 .*
 CHANGELOG.md
 CODE_OF_CONDUCT.md
 composer.json
-compser.lock
+composer.lock
 CONTRIBUTING.md
 CREDITS.md
 eslint.config.mjs
 LICENSE.md
 package-lock.json
 package.json
-phpcs.xml
+phpcs.xml.dist
+phpstan.neon.dist
 phpunit.xml.dist
 README.md
 webpack.config.js
+
+# Plugin-specific: the JS and SCSS sources (the build writes build/), and Composer's
+# vendor/, which holds only dev tools.
+/src
+/vendor

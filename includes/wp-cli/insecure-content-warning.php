@@ -1,4 +1,4 @@
-<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName
+<?php
 /**
  * Insecure content warning wp-cli commands.
  *
@@ -12,6 +12,11 @@ use WP_CLI;
 use WP_CLI\Utils;
 use WP_CLI_Command;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// phpcs:disable WordPressVIPMinimum.Classes.RestrictedExtendClasses.wp_cli -- Not a VIP-only plugin; WPCOM_VIP_CLI_Command is not available elsewhere.
 /**
  * Custom command to fix insecure content in post.
  *
@@ -72,6 +77,8 @@ use WP_CLI_Command;
  * @package ICW\CLI
  */
 class InsecureContentWarning_CLI_Command extends \WP_CLI_Command {
+	// phpcs:enable WordPressVIPMinimum.Classes.RestrictedExtendClasses.wp_cli
+
 	/**
 	 * Fix insecure content.
 	 *
@@ -151,8 +158,10 @@ class InsecureContentWarning_CLI_Command extends \WP_CLI_Command {
 	 *     | 0/0 URL(s) fixed in post 1          |
 	 *     +-------------------------------------+
 	 *
-	 * @param array $args arguments.
-	 * @param array $assoc_args associate arguments.
+	 * @param string[]             $args       arguments.
+	 * @param array<string, mixed> $assoc_args associate arguments.
+	 *
+	 * @return void
 	 */
 	public function fix( $args, $assoc_args ) {
 		$include        = Utils\get_flag_value( $assoc_args, 'include', false );

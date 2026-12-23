@@ -18,6 +18,10 @@
 
 namespace ICW;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 define( 'INSECURE_CONTENT_URL', plugin_dir_url( __FILE__ ) );
 define( 'INSECURE_CONTENT_TEMPLATE_URL', get_template_directory_uri() );
 define( 'INSECURE_CONTENT_PATH', __DIR__ . DIRECTORY_SEPARATOR );
@@ -50,7 +54,7 @@ function site_meets_php_requirements() {
 if ( ! site_meets_php_requirements() ) {
 	add_action(
 		'admin_notices',
-		function() {
+		function () {
 			?>
 			<div class="notice notice-error">
 				<p>
@@ -71,13 +75,13 @@ if ( ! site_meets_php_requirements() ) {
 	return;
 }
 
-require_once INSECURE_CONTENT_INC . 'assets.php';
-require_once INSECURE_CONTENT_INC . 'rest.php';
-require_once INSECURE_CONTENT_INC . 'admin.php';
-require_once INSECURE_CONTENT_INC . '/classes/class-fixinsecurecontent.php';
+require_once __DIR__ . '/includes/assets.php';
+require_once __DIR__ . '/includes/rest.php';
+require_once __DIR__ . '/includes/admin.php';
+require_once __DIR__ . '/includes/classes/class-fixinsecurecontent.php';
 
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
-	require_once INSECURE_CONTENT_INC . 'wp-cli/insecure-content-warning.php';
+	require_once __DIR__ . '/includes/wp-cli/insecure-content-warning.php';
 }
 
 Assets\setup();

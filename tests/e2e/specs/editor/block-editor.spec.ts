@@ -149,7 +149,9 @@ test.describe( 'Block editor', () => {
 		} );
 		await editor.insertBlock( {
 			name: 'core/image',
-			attributes: { url: 'http://example.com/another-insecure-image.jpg' },
+			attributes: {
+				url: 'http://example.com/another-insecure-image.jpg',
+			},
 		} );
 
 		await clickPublish( page );
@@ -177,14 +179,17 @@ test.describe( 'Block editor', () => {
 		).toBeVisible();
 
 		// Switch the image to its https:// URL, as an author would by hand.
-		await page.evaluate( ( secureUrl ) => {
-			const { select, dispatch } = ( window as any ).wp.data;
-			const [ image ] = select( 'core/block-editor' ).getBlocks();
-			dispatch( 'core/block-editor' ).updateBlockAttributes(
-				image.clientId,
-				{ url: secureUrl }
-			);
-		}, INSECURE_IMAGE.replace( 'http://', 'https://' ) );
+		await page.evaluate(
+			( secureUrl ) => {
+				const { select, dispatch } = ( window as any ).wp.data;
+				const [ image ] = select( 'core/block-editor' ).getBlocks();
+				dispatch( 'core/block-editor' ).updateBlockAttributes(
+					image.clientId,
+					{ url: secureUrl }
+				);
+			},
+			INSECURE_IMAGE.replace( 'http://', 'https://' )
+		);
 
 		await editor.publishPost();
 		await expect(
